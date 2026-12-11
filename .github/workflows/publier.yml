@@ -33,14 +33,10 @@ jobs:
         with:
           path: paroisse
 
-      - name: Modèle à suivre
-        id: modele
-        run: echo "depot=$(node -p "require('./paroisse/paroisse.json').modele")" >> "$GITHUB_OUTPUT"
-
       - name: Dernière version stable du modèle
         uses: actions/checkout@v4
         with:
-          repository: ${{ steps.modele.outputs.depot }}
+          repository: don-Pierre/appli-paroissiale
           ref: stable
           path: appli
 
