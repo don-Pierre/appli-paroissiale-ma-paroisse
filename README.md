@@ -40,33 +40,26 @@ Il faut aussi **Enoria**, avec le droit de créer un client (Configuration › I
 
    Ces deux informations restent secrètes. Ne les mettez jamais ailleurs, ni dans un e-mail ni dans un fichier.
 
-### 4. Les réglages de la paroisse
+### 4. Lancer l'installation
 
-Ouvrez le fichier `paroisse.json`, cliquez sur le crayon, puis remplissez :
+Dans **votre** dépôt, ouvrez l'onglet **Actions** › **« Publier l'appli »** › bouton **« Run workflow »** › **« Run workflow »**.
 
-| Champ | Exemple | À quoi il sert |
-| --- | --- | --- |
-| `projet` | `paroisse-saint-paul` | Nom court : minuscules, chiffres et tirets. L'appli sera à `https://paroisse-saint-paul.pages.dev`. |
-| `nomAppli` | `Paroisse Saint-Paul` | Le nom affiché sous l'icône du téléphone. |
-| `administrateurs` | `["secretariat@saint-paul.fr"]` | L'adresse du compte Enoria de la personne qui ouvrira l'espace équipe en premier. |
-| `couleur` | `#2f4b6e` | La couleur de la barre du téléphone (facultatif). |
+Au bout de 3 à 5 minutes, l'exécution passe au vert. Cliquez dessus : le résumé donne **l'adresse de l'appli** et un **code d'installation**.
 
-Laissez les autres champs comme ils sont. Cliquez sur **« Commit changes »**.
+Rien n'est à modifier dans ce dépôt : le nom du projet reprend celui du dépôt. Par exemple, `appli-paroisse-saint-paul` donne `https://appli-paroisse-saint-paul.pages.dev`.
 
-L'installation démarre aussitôt. Suivez-la dans l'onglet **Actions** : au bout de 3 à 5 minutes, « Publier l'appli » passe au vert. Cliquez dessus : le résumé donne l'adresse de l'appli et la suite.
+### 5. L'assistant d'installation, dans l'appli
 
-### 5. Le client Enoria (connexion à l'espace équipe)
+Ouvrez `https://votre-adresse/installation` et tapez le code. L'assistant vous demande, avec les explications à l'écran :
+- le **nom** de la paroisse, le nom court affiché sous l'icône et la **couleur** ;
+- **votre adresse e-mail**, celle de votre compte Enoria, et celles du secrétariat ;
+- le **client Enoria** : l'assistant affiche les quatre réglages à recopier dans Enoria (Configuration › Intégrations › Ajouter un client), puis vous collez le « Client ID » qu'Enoria vous donne.
 
-1. Dans Enoria : Configuration › Intégrations › Ajouter un client :
-   - Type : Public
-   - Lien de redirection : `https://paroisse-saint-paul.pages.dev/auth/callback` (avec votre adresse)
-   - Types d'autorisation : `authorization_code,refresh_token`
-   - Autorisations : `openid,profile,email,groups`
-2. Copiez le « Client ID » qu'Enoria vous donne. Collez-le dans `paroisse.json`, champ `enoriaClientId`, puis « Commit changes ». L'appli est republiée toute seule.
+Vous vous connectez ensuite avec Enoria : l'assistant se ferme pour toujours.
 
-### 6. Premier passage dans l'espace équipe
+### 6. Le reste, petit à petit, dans l'espace équipe
 
-Ouvrez `https://votre-adresse/equipe` et connectez-vous avec Enoria. La page « Aujourd'hui » propose **« Bienvenue : réglons votre paroisse »**. Suivez les étapes : identité, églises, prêtres et diacres, horaires, liens Enoria, salles, accès.
+L'espace équipe (`https://votre-adresse/equipe`) vous accueille avec **« Bienvenue : réglons votre paroisse »**. Suivez les étapes à votre rythme : églises, prêtres et diacres, horaires, liens Enoria, salles, accès, groupes…
 
 ---
 
