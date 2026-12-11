@@ -1,0 +1,66 @@
+# Publie l'appli de la paroisse sur son compte Cloudflare, et la tient à jour toute seule.
+#  - Chaque nuit : si une nouvelle version « stable » du modèle existe, elle est publiée ; sinon rien ne se passe.
+#  - Bouton « Run workflow » (onglet Actions) : installe ce qui manque et publie tout de suite.
+#  - Modification de paroisse.json ou des icônes : publie avec les nouveaux réglages.
+# Ce fichier n'a jamais besoin d'être modifié : tout le travail est fait par le modèle (outils/publier.mjs).
+name: Publier l'appli
+
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['paroisse.json', 'icones/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publier
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Réglages de la paroisse
+        uses: actions/checkout@v4
+        with:
+          path: paroisse
+
+      - name: Modèle à suivre
+        id: modele
+        run: echo "depot=$(node -p "require('./paroisse/paroisse.json').modele")" >> "$GITHUB_OUTPUT"
+
+      - name: Dernière version stable du modèle
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.modele.outputs.depot }}
+          ref: stable
+          path: appli
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer ou mettre à jour
+        working-directory: appli
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: node outils/publier.mjs --paroisse ../paroisse/paroisse.json --icones ../paroisse/icones --evenement "${{ github.event_name }}"
+
+      - name: Garder les réglages complétés à l'installation
+        if: always()
+        working-directory: paroisse
+        run: |
+          if ! git diff --quiet -- paroisse.json; then
+            git config user.name "Appli paroissiale"
+            git config user.email "appli@users.noreply.github.com"
+            git commit -m "Réglages complétés par l'installation" -- paroisse.json
+            git push
+          fi
