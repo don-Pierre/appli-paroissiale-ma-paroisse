@@ -25,15 +25,10 @@ Il faut aussi **Enoria**, avec le droit de créer un client (Configuration › I
 
 1. **Identifiant du compte**. Dans Cloudflare, ouvrez « Workers et Pages ». L'« ID de compte » (Account ID) est affiché à droite. Copiez-le.
 2. **Clé**. Elle permet à GitHub de publier l'appli.
-   - Ouvrez votre profil (en haut à droite) › « Jetons d'API » › « Créer un jeton » › « Créer un jeton personnalisé ».
-   - Nom : `Appli paroisse`.
-   - Autorisations, une ligne par autorisation :
-     - Compte › **Cloudflare Pages** › Modifier
-     - Compte › **Workers Scripts** › Modifier
-     - Compte › **Workers KV Storage** › Modifier
-     - Compte › **Paramètres du compte** › Lire
-     - Utilisateur › **Détails de l'utilisateur** › Lire
-   - « Continuer » › « Créer le jeton ». Copiez le jeton : il ne s'affiche qu'une fois.
+   - Ouvrez [ce lien, qui prépare la clé avec les bons droits](https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22page%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22workers_kv_storage%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22account_settings%22%2C%22type%22%3A%22read%22%7D%2C%7B%22key%22%3A%22user_details%22%2C%22type%22%3A%22read%22%7D%5D&accountId=*&zoneId=all&name=Appli%20paroisse).
+   - Vérifiez que la page indique bien ces droits : Cloudflare Pages (Edit), Workers Scripts (Edit), Workers KV Storage (Edit) et Account Settings (Read).
+   - Cliquez sur « Continue to summary » (continuer), puis sur « Create Token » (créer le jeton).
+   - Copiez le jeton : il ne s'affiche qu'une fois.
 
 ### 3. Dans GitHub : votre copie de ce dépôt
 
